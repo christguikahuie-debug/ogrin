@@ -4,8 +4,9 @@ final class Database {
  static function pdo(): PDO {
   if (!self::$pdo) {
    $c = Config::get('db');
-   self::$pdo = new PDO("mysql:host={$c['host']};dbname={$c['name']};charset=utf8mb4", $c['user'], $c['pass'], [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]);
+   $opt = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false];
+   if ($c['ssl_ca'] !== '') $opt[PDO::MYSQL_ATTR_SSL_CA] = $c['ssl_ca']; // connexion chiffrée (TiDB Cloud l'exige)
+   self::$pdo = new PDO("mysql:host={$c['host']};port={$c['port']};dbname={$c['name']};charset=utf8mb4", $c['user'], $c['pass'], $opt);
   }
   return self::$pdo;
  }

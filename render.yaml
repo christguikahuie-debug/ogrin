@@ -1,0 +1,36 @@
+# Blueprint Render pour O'GRIN (PHP 8.3 + Apache dans Docker).
+# Déploiement : Render > New + > Blueprint > choisir le dépôt GitHub > Apply.
+# Les valeurs "sync: false" sont demandées dans le tableau de bord Render : elles ne sont JAMAIS écrites dans le code.
+services:
+  - type: web
+    name: ogrin
+    runtime: docker
+    plan: free                 # gratuit : le site s'endort après un moment sans visite
+    region: frankfurt          # la région d'Europe la plus proche de la Côte d'Ivoire
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health   # page légère, sans base de données
+    autoDeploy: true           # redéploie à chaque "git push"
+    envVars:
+      - key: APP_ENV
+        value: production      # NE PAS mettre "dev" en ligne : le paiement simulé offrirait l'abonnement à tout le monde
+      - key: APP_URL
+        sync: false            # l'adresse donnée par Render, sans "/" final. Ex. https://ogrin.onrender.com
+      - key: DB_HOST
+        sync: false            # TiDB Cloud > Connect > Host
+      - key: DB_PORT
+        value: "4000"          # port de TiDB Cloud
+      - key: DB_NAME
+        value: OGRINES
+      - key: DB_USER
+        sync: false            # TiDB Cloud > Connect > User (ex. xxxx.root)
+      - key: DB_PASS
+        sync: false
+      - key: DB_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt   # connexion chiffrée exigée par TiDB Cloud
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true    # Render génère un secret aléatoire ; recopie-le chez ton fournisseur de paiement

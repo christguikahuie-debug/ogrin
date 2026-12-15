@@ -1,0 +1,7 @@
+.git
+.gitignore
+config/.env
+storage/voices/*
+storage/.purge
+*.zip
+README.md

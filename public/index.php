@@ -3,10 +3,11 @@ declare(strict_types=1);
 if (PHP_SAPI === 'cli-server') { $f = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH); if (is_file($f)) return false; }
 define('ROOT', dirname(__DIR__)); define('APP', ROOT . '/app');
 define('BASE', rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'));
+if (trim((string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/') === 'health') { header('Content-Type: text/plain'); echo 'ok'; exit; } // contrôle de santé Render : sans session ni base
 spl_autoload_register(function ($c) { foreach (['core', 'models', 'controllers'] as $d) { $f = APP . "/$d/$c.php"; if (is_file($f)) { require $f; return; } } });
 require APP . '/core/helpers.php';
 Config::loadEnv(ROOT . '/config/.env');
-session_set_cookie_params(['lifetime' => 2592000, 'httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS'])]);
+session_set_cookie_params(['lifetime' => 2592000, 'httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https']);
 ini_set('session.gc_maxlifetime', '2592000');
 session_start();
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));

@@ -68,4 +68,10 @@ Fichier `app/models/TwoPlayer.php` : Puissance 4, Dames (8x8, prise obligatoire 
 - **Vitesse** : verrou de session libéré sur les requêtes de lecture ; profil gardé 20 s en session ; poll du salon en 3 requêtes ; recherche d'interlocuteur sans verrou quand la file est vide ; nettoyage des salons limité à 1 fois / 30 s ; index SQL (`database/migration_v6.sql`) ; interrogation adaptative (1 s en activité, 2,5 s au repos, 5 s onglet caché) ; message affiché instantanément chez l'expéditeur ; compression et cache des fichiers CSS/JS.
 - **Conseils serveur** : active OPcache dans `php.ini` (`opcache.enable=1`, WAMP : menu PHP > php.ini) et le module Apache `deflate`/`expires`. Pour des centaines d'utilisateurs simultanés, remplace l'interrogation par des WebSockets.
 
-modification effectuer
+## Déploiement gratuit : Render (site) + TiDB Cloud (base MySQL)
+1. **Base** : crée un cluster TiDB Cloud Starter, ouvre « Connect », note l'hôte, le port (4000), l'utilisateur et le mot de passe. Importe `database/schema.sql` (tout est créé dans la base `OGRINES`).
+2. **Code** : pousse le projet sur GitHub **sans clé secrète** (la clé OpenAI va uniquement dans les variables d'environnement de Render, ou dans `config/.env` en local).
+3. **Render** : New + > Blueprint > ton dépôt > Apply. Remplis les variables demandées (`APP_URL`, `DB_HOST`, `DB_USER`, `DB_PASS`, `OPENAI_API_KEY`).
+4. Après le premier déploiement, copie l'adresse du site (https://….onrender.com) dans `APP_URL` puis redéploie : elle sert aux liens d'invitation.
+- Offre gratuite : le site s'endort après un moment sans visite (premier chargement lent) et les fichiers écrits sur le disque (vocaux, sessions) sont perdus à chaque redémarrage.
+- `APP_ENV=production` désactive le faux paiement : branche un vrai fournisseur dans `PaymentGateway.php` avant d'ouvrir les abonnements.

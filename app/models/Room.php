@@ -29,7 +29,8 @@ final class Room {
   // sortie rapide, sans verrou, quand il n'y a pas assez de monde dans la file
   if ($kind === 'ame') { if ((int)Database::val("SELECT COUNT(DISTINCT sex) FROM queue WHERE kind='ame'") < 2) return; }
   elseif ((int)Database::val("SELECT COUNT(*) FROM queue WHERE kind=? AND mode=?", [$kind, $mode]) < $need) return;
-  Database::q("SELECT GET_LOCK('ogrin_match',3)");
+  $locked = true;
+  try { Database::q("SELECT GET_LOCK('ogrin_match',3)"); } catch (PDOException $e) { $locked = false; }
   try {
    Database::q("DELETE q FROM queue q JOIN users u ON u.id=q.user_id WHERE u.last_seen < NOW() - INTERVAL 40 SECOND");
    if ($kind === 'ame') {
@@ -42,14 +43,14 @@ final class Room {
     if (count($ids) < $need) return;
    }
    $pdo = Database::pdo(); $pdo->beginTransaction();
+   foreach ($ids as $id) { // on réserve les joueurs : si quelqu'un les a déjà pris, on annule
+    if (Database::q("DELETE FROM queue WHERE user_id=?", [$id])->rowCount() !== 1) { $pdo->rollBack(); return; }
+   }
    Database::q("INSERT INTO rooms(kind,mode,status) VALUES(?,?,'active')", [$kind, $mode]);
    $rid = (int)$pdo->lastInsertId();
-   foreach ($ids as $id) {
-    Database::q("INSERT INTO room_users(room_id,user_id) VALUES(?,?)", [$rid, $id]);
-    Database::q("DELETE FROM queue WHERE user_id=?", [$id]);
-   }
+   foreach ($ids as $id) Database::q("INSERT INTO room_users(room_id,user_id) VALUES(?,?)", [$rid, $id]);
    $pdo->commit();
-  } finally { Database::q("SELECT RELEASE_LOCK('ogrin_match')"); }
+  } finally { if ($locked) { try { Database::q("SELECT RELEASE_LOCK('ogrin_match')"); } catch (PDOException $e) {} } }
  }
  // ---- Fin de discussion : tout est effacé (messages, vocaux, parties).
  static function close(int $rid): void {
