@@ -67,3 +67,5 @@ Fichier `app/models/TwoPlayer.php` : Puissance 4, Dames (8x8, prise obligatoire 
 - **Quiz duel** : 32 questions (Côte d'Ivoire, Afrique, culture générale), 12 par partie, 4 choix. Le premier à répondre juste marque ; une mauvaise réponse te bloque pour la question. La bonne réponse n'est jamais envoyée au navigateur avant la fin de la question. Pour ajouter des questions : constante `QUIZ` dans `TwoPlayer.php`.
 - **Vitesse** : verrou de session libéré sur les requêtes de lecture ; profil gardé 20 s en session ; poll du salon en 3 requêtes ; recherche d'interlocuteur sans verrou quand la file est vide ; nettoyage des salons limité à 1 fois / 30 s ; index SQL (`database/migration_v6.sql`) ; interrogation adaptative (1 s en activité, 2,5 s au repos, 5 s onglet caché) ; message affiché instantanément chez l'expéditeur ; compression et cache des fichiers CSS/JS.
 - **Conseils serveur** : active OPcache dans `php.ini` (`opcache.enable=1`, WAMP : menu PHP > php.ini) et le module Apache `deflate`/`expires`. Pour des centaines d'utilisateurs simultanés, remplace l'interrogation par des WebSockets.
+
+modification effectuer
