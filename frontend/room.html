@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O’GRIN — Salon</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="room">
+<main>
+<h1>O’GRIN 🎭</h1>
+<div id="userbar" class="tag"></div>
+<div id="wake" class="notice hide">⏳ Le serveur se réveille, patiente jusqu’à une minute…</div>
+<div id="room">
+<div class="card"><div class="row" style="justify-content:space-between"><b id="who">…</b>
+ <span class="row"><button class="sec" id="next">⏭ Suivant</button><button class="sec" id="report">🚩</button><button class="sec" id="leave">Quitter</button></span></div></div>
+<div class="card hide" id="chatCard">
+ <div id="msgs"><div id="typing" class="b typing hide"><small id="tw"></small> <i class="dots"><u></u><u></u><u></u></i></div></div>
+ <div class="row" id="stk"></div>
+ <div class="row"><input type="text" id="t" maxlength="500" placeholder="Écris ton message…"><button id="send">Envoyer</button></div>
+ <div class="row"><button class="sec" id="mic">🎤 Vocal</button><button class="sec" id="ai">✨ Idée IA</button></div>
+ <p id="sug"></p>
+ <small>Les messages sont effacés à la fin de la discussion ou quand tu passes à quelqu’un d’autre.</small></div>
+<div class="card hide" id="gameCard">
+ <div class="row"><button data-game="truth_dare">🎲 Action/Vérité</button><button data-game="pass_match">💘 Pass ou Match</button><button data-game="riddle">❓ Devinette</button><button data-game="rps">✊ Pierre-Papier-Ciseaux</button></div>
+ <div class="row"><button data-game="connect4">🔴 Puissance 4</button><button data-game="checkers">♛ Dames</button><button data-game="battleship">🚢 Bataille navale</button><button data-game="memory">🃏 Mémoire</button><button data-game="hangman">🔤 Pendu à deux</button><button data-game="guess">🔢 Plus ou moins</button><button data-game="quiz">🧠 Quiz duel</button></div>
+ <div id="game" class="gamebox"><small>Choisis un jeu : ton adversaire le voit en direct.</small></div></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

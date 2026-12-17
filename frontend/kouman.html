@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O’GRIN — 🗣️ Kouman</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="match">
+<main>
+<h1>O’GRIN 🎭</h1>
+<div id="userbar" class="tag"></div>
+<div id="wake" class="notice hide">⏳ Le serveur se réveille, patiente jusqu’à une minute…</div>
+<div id="lobby" data-kind="kouman">
+<div class="card"><h2>🗣️ Kouman</h2>
+ <b>🟢 <span id="online">…</span> personnes en ligne</b>
+ <p>Choisis ta table :</p>
+ <div class="row"><button data-mode="duel">🪑 Tête-à-tête</button><button data-mode="trio">🍻 Table à trois</button></div>
+ <div class="row"><button class="sec" id="cancel">Annuler</button></div>
+ <p id="state"></p></div>
+<div class="card hide" id="ia"><b>🤖 Personne de libre pour le moment</b><br><small>En attendant, joue avec l’IA. Dès qu’un utilisateur est trouvé, tu es relié à lui automatiquement.</small>
+ <div id="iag" class="gamebox"></div></div>
+<div class="card"><b>Inviter des amis</b><br><small>Le lien ne révèle ni ton nom ni ton profil.</small>
+ <div class="row"><button id="invite">🔗 Créer mon lien</button></div><div class="row" id="links"></div></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

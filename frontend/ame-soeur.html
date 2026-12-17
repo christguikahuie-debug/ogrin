@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O’GRIN — 💘 Âme sœur</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="match">
+<main>
+<h1>O’GRIN 🎭</h1>
+<div id="userbar" class="tag"></div>
+<div id="wake" class="notice hide">⏳ Le serveur se réveille, patiente jusqu’à une minute…</div>
+<div id="lobby" data-kind="ame">
+<div class="card"><h2>💘 Âme sœur</h2>
+ <b>🟢 <span id="online">…</span> personnes en ligne</b>
+ <p>Discute avec une personne du <b>sexe opposé</b>. Section réservée aux adultes (18 ans et +).</p>
+ <div class="row"><label><input type="radio" name="sex" value="homme"> Je suis un homme</label>
+ <label><input type="radio" name="sex" value="femme"> Je suis une femme</label></div>
+ <p><label><input type="checkbox" id="adult"> J’ai 18 ans ou plus</label></p>
+ <div class="row"><button id="go">💘 Trouver mon âme sœur</button></div>
+ <div class="row"><button class="sec" id="cancel">Annuler</button></div>
+ <p id="state"></p></div>
+<div class="card hide" id="ia"><b>🤖 Personne de libre pour le moment</b><br><small>En attendant, joue avec l’IA. Dès qu’un utilisateur est trouvé, tu es relié à lui automatiquement.</small>
+ <div id="iag" class="gamebox"></div></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

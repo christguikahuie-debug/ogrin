@@ -1,0 +1,4 @@
+config/.env
+storage/voices/*
+!storage/voices/.gitkeep
+storage/.purge

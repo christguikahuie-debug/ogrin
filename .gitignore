@@ -1,3 +1,6 @@
-config/.env
-storage/voices/*
-!storage/voices/.gitkeep
+backend/config/.env
+backend/storage/voices/*
+!backend/storage/voices/.gitkeep
+backend/storage/.purge
+node_modules
+.vercel

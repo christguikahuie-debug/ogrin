@@ -1,25 +1,27 @@
-# Blueprint Render pour O'GRIN (PHP 8.3 + Apache dans Docker).
+# Blueprint Render : héberge uniquement le BACKEND (API PHP). Le frontend est un site statique à mettre sur Vercel.
 # Déploiement : Render > New + > Blueprint > choisir le dépôt GitHub > Apply.
 # Les valeurs "sync: false" sont demandées dans le tableau de bord Render : elles ne sont JAMAIS écrites dans le code.
 services:
   - type: web
-    name: ogrin
+    name: ogrin-api
     runtime: docker
-    plan: free                 # gratuit : le site s'endort après un moment sans visite
+    plan: free                 # gratuit : l'API s'endort après un moment sans visite
     region: frankfurt          # la région d'Europe la plus proche de la Côte d'Ivoire
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     healthCheckPath: /health   # page légère, sans base de données
     autoDeploy: true           # redéploie à chaque "git push"
     envVars:
       - key: APP_ENV
         value: production      # NE PAS mettre "dev" en ligne : le paiement simulé offrirait l'abonnement à tout le monde
-      - key: APP_URL
-        sync: false            # l'adresse donnée par Render, sans "/" final. Ex. https://ogrin.onrender.com
+      - key: FRONTEND_URL
+        sync: false            # adresse du site Vercel, sans "/" final. Ex. https://ogrin.vercel.app (plusieurs : séparées par des virgules)
+      - key: APP_SECRET
+        generateValue: true    # secret qui signe les connexions : généré par Render
       - key: DB_HOST
         sync: false            # TiDB Cloud > Connect > Host
       - key: DB_PORT
-        value: "4000"          # port de TiDB Cloud
+        value: "4000"
       - key: DB_NAME
         value: OGRINES
       - key: DB_USER
@@ -27,10 +29,10 @@ services:
       - key: DB_PASS
         sync: false
       - key: DB_SSL_CA
-        value: /etc/ssl/certs/ca-certificates.crt   # connexion chiffrée exigée par TiDB Cloud
+        value: /etc/ssl/certs/ca-certificates.crt
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_MODEL
         value: gpt-4o-mini
       - key: PAYMENT_WEBHOOK_SECRET
-        generateValue: true    # Render génère un secret aléatoire ; recopie-le chez ton fournisseur de paiement
+        generateValue: true

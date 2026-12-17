@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,Arial,sans-serif;color:#241046;background:linear-gradient(135deg,#7c3aed,#ff4fa3) fixed}
+main{max-width:600px;margin:0 auto;padding:16px}
+h1{color:#fff;text-align:center;margin:8px 0}.tag{color:#fff;text-align:center}
+.card{background:#fff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 14px;background:#ffd23f;color:#241046;font-weight:700;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:#f3e8ff}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input[type=text],input[type=email],input[type=password]{display:block;width:100%;padding:10px;margin:8px 0;border:2px solid #f3e8ff;border-radius:12px;font:inherit}
+.row input[type=text]{flex:1;width:auto;margin:0}
+form.inline{display:inline}.err{color:#c0152f;font-weight:700}.plan{border:3px solid #f3e8ff;border-radius:16px;padding:12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.av{font-size:2rem;text-align:center;background:#f3e8ff;border-radius:14px;padding:8px;position:relative;cursor:pointer}.av.sel{outline:3px solid #7c3aed}.lock{position:absolute;right:2px;top:0;font-size:.9rem}
+#msgs{height:40vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.b{max-width:80%;padding:8px 12px;border-radius:16px;background:#f3e8ff;word-wrap:break-word}.b.me{align-self:flex-end;background:#7c3aed;color:#fff}
+.b img.st{width:96px;height:96px}.gamebox{background:#f3e8ff;border-radius:14px;padding:10px;margin-top:8px}
+#room{-webkit-user-select:none;user-select:none}body.blur main{filter:blur(18px)}
+.hide{display:none}.center{justify-content:center}.big{font-size:1.4rem;padding:14px 26px}
+.notice{background:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:700}
+/* Accueil : tables, personnages animés, notes de musique */
+.scene{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:34px;padding:56px 0 30px;overflow:hidden}
+.tbl{position:relative;width:120px;height:120px;border-radius:50%;background:radial-gradient(#b9783c,#8b5a2b);box-shadow:0 8px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+.food{font-size:1.6rem}
+.pp{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(-76px) rotate(calc(-1 * var(--a)))}
+.pp i{position:absolute;left:-18px;top:-18px;font-style:normal;font-size:2.1rem;animation:bob 1.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.note{position:absolute;bottom:0;font-size:1.8rem;color:#fff;opacity:0;animation:note 5s linear infinite}
+@keyframes note{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-260px) rotate(20deg);opacity:0}}
+/* « écrit… » avec chargement */
+.dots u{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#7c3aed;animation:dot 1s infinite}
+.dots u:nth-child(2){animation-delay:.2s}.dots u:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+label{margin-right:12px}
+
+/* Jeux à deux : plateaux */
+.bd{display:grid;gap:3px;margin:8px 0;max-width:360px}
+.bd button{padding:0;height:38px;font-size:1.25rem;border-radius:8px;background:#fff;color:#241046;font-weight:400}
+.bd button:disabled{opacity:1;cursor:default}
+.bd.c4{background:#2563eb;padding:6px;border-radius:12px}.bd.c4 button{background:#2563eb;border-radius:50%}
+.bd.dm button.dk{background:#8b5a2b}.bd.dm button.lt{background:#f5deb3}
+.bd button.sel{outline:3px solid #ffd23f}.bd button.hl{outline:3px solid #22c55e}
+.key{padding:6px 9px!important;margin:2px;font-size:.95rem}.word{font-size:1.7rem;letter-spacing:6px;margin:6px 0;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:5px 0}.pending{opacity:.6}
+#wake{position:sticky;top:0;z-index:5}
